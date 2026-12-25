@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fanani | Full-Stack Developer & Educator</title>
+
+    <!-- SEO Meta -->
+    <meta name="description"
+        content="Ach. Chanifuddin Fanani — Full-Stack Developer since 2013 and Informatics & AI teacher. Building web apps and empowering the next generation through coding education.">
+    <meta name="author" content="Ach. Chanifuddin Fanani">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://fanani.my.id/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://fanani.my.id/">
+    <meta property="og:title" content="Fanani | Full-Stack Developer & Educator">
+    <meta property="og:description"
+        content="Full-Stack Developer since 2013 and Informatics & AI teacher. Bridging code and classrooms.">
+    <meta property="og:image" content="/assets/images/logo.png">
+    <meta property="og:locale" content="id_ID">
+    <meta property="og:site_name" content="Fanani">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Fanani | Full-Stack Developer & Educator">
+    <meta name="twitter:description"
+        content="Full-Stack Developer since 2013 and Informatics & AI teacher. Bridging code and classrooms.">
+    <meta name="twitter:image" content="/assets/images/logo.png">
+
+    <!-- Favicon -->
+    <link rel="icon" href="/assets/images/logo.png" type="image/png">
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Ach. Chanifuddin Fanani",
+      "url": "https://fanani.my.id/",
+      "image": "/assets/images/fanani.webp",
+      "jobTitle": "Full-Stack Developer & Educator",
+      "description": "Full-Stack Developer since 2013 and Informatics & AI (KKA) teacher at SMP Negeri 2 Lamongan.",
+      "email": "chanifuddin@gmail.com",
+      "sameAs": [
+        "https://github.com/chanif",
+        "https://www.linkedin.com/in/chanifuddin",
+        "https://wa.me/628158885508"
+      ],
+      "knowsAbout": ["PHP", "Laravel", "Python", "Node.js", "C#", ".NET", "Informatics Education", "AI Education"]
+    }
+    </script>
+
+    <!-- Pre-compiled CSS & Fonts -->
+    <link rel="stylesheet" href="/assets/css/style.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700;800&family=Inter:wght@400;500&display=swap"
+        rel="stylesheet">
+
+    <!-- Theme Manager (Supports Light & Dark Mode) -->
+    <script>
+        // 1) Tema mengikuti pengaturan perangkat.
+        const root = document.documentElement;
+        if (matchMedia('(prefers-color-scheme: dark)').matches) root.classList.add('dark');
+
+        // 2) Kalau fanani.my.id aktif, pindah ke sana (alamat halaman ikut dibawa).
+        //    Kalau tidak menjawab dalam 4 detik, tampilkan profil ini.
+        //    Untuk melihat profil tanpa dialihkan: tambahkan ?profil di akhir alamat.
+        const SITE = 'https://fanani.my.id';
+        if (!new URLSearchParams(location.search).has('profil')) {
+            root.classList.add('checking');
+            fetch(SITE + '/status.json', { cache: 'no-store', signal: AbortSignal.timeout(4000) })
+                .then(r => r.ok ? r.json() : Promise.reject())
+                .then(d => d.site === 'fanani.my.id' ? location.replace(SITE + location.pathname + location.search + location.hash) : Promise.reject())
+                .catch(() => root.classList.remove('checking'));
+        }
+    </script>
+    <style>.checking body { visibility: hidden; }</style>
+</head>
+
+<body
+    class="bg-[#F8FAFC] text-slate-800 antialiased overflow-x-hidden relative selection:bg-indigo-100 selection:text-indigo-900 transition-colors duration-300">
+
+    <div
+        class="absolute top-[-10%] left-[-10%] w-96 h-96 bg-indigo-200 opacity-40 blur-[100px] rounded-full pointer-events-none z-0">
+    </div>
+    <div
+        class="absolute top-[20%] right-[-5%] w-80 h-80 bg-amber-200 opacity-30 blur-[100px] rounded-full pointer-events-none z-0">
+    </div>
+
+    <main class="relative z-10 max-w-5xl mx-auto px-6 pb-6">
+
+        <header class="py-12 md:py-20 flex flex-col md:flex-row items-center gap-12 md:gap-20">
+            <div class="flex-1 text-center md:text-left order-2 md:order-1">
+                <div
+                    class="inline-flex items-center gap-2 bg-indigo-50 text-indigo-700 font-heading font-bold px-4 py-2 rounded-full mb-6 text-sm">
+                    <span>💻 Full-Stack Dev</span>
+                    <span class="text-indigo-300">|</span>
+                    <span>🎓 Educator</span>
+                </div>
+
+                <h1 class="text-4xl md:text-6xl font-extrabold text-slate-900 leading-tight mb-6 font-heading">
+                    Bridging Code <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 to-cyan-400">and
+                        Classrooms.</span>
+                </h1>
+
+                <p class="text-lg text-slate-600 mb-8 leading-relaxed max-w-lg mx-auto md:mx-0">
+                    Hi, I'm Ach. Chanifuddin <strong>Fanani</strong>. Full-Stack Developer since 2013 and Informatics & AI (KKA) teacher — building web applications, SaaS platforms, and educational technology.
+                </p>
+
+                <div class="flex flex-wrap gap-4 justify-center md:justify-start">
+                    <a href="mailto:chanifuddin@gmail.com"
+                        class="bg-slate-900 hover:bg-slate-800 text-white px-6 py-3 rounded-2xl font-bold transition transform hover:-translate-y-1 shadow-lg flex items-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z">
+                            </path>
+                        </svg>
+                        Email Me
+                    </a>
+                    <a href="/assets/Fanani_Resume.pdf" target="_blank" rel="noopener noreferrer"
+                        class="bg-white text-indigo-600 border border-indigo-100 hover:border-indigo-300 px-6 py-3 rounded-2xl font-bold transition transform hover:-translate-y-1 shadow-sm flex items-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                        Download CV
+                    </a>
+                </div>
+            </div>
+
+            <div class="order-1 md:order-2 relative w-64 h-64 md:w-80 md:h-80 flex-shrink-0">
+                <div
+                    class="absolute inset-0 bg-gradient-to-tr from-indigo-300 to-cyan-300 blob-shape transform rotate-6 opacity-50">
+                </div>
+                <img src="/assets/images/fanani.webp" alt="Ach. Chanifuddin Fanani"
+                    class="relative w-full h-full object-cover blob-shape border-4 border-white shadow-2xl z-10">
+            </div>
+        </header>
+
+        <section id="about" class="py-16">
+            <div class="grid md:grid-cols-2 gap-8">
+                <div
+                    class="bg-white p-8 rounded-[2rem] shadow-sm border border-slate-100 transform hover:-translate-y-2 transition duration-300">
+                    <div
+                        class="w-14 h-14 bg-indigo-50 rounded-2xl flex items-center justify-center text-2xl mb-6 shadow-sm border border-indigo-100">
+                        💻</div>
+                    <h3 class="font-heading font-extrabold text-2xl text-slate-800 mb-3">Full-Stack Dev</h3>
+                    <p class="text-slate-500 mb-6 text-sm leading-relaxed">
+                        Building web applications since 2013. I specialize in scalable architectures and seamless user
+                        experiences from front-end to back-end.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span
+                            class="px-3 py-1 bg-slate-100 text-slate-600 text-xs font-semibold rounded-lg">PHP/Laravel</span>
+                        <span
+                            class="px-3 py-1 bg-slate-100 text-slate-600 text-xs font-semibold rounded-lg">Python</span>
+                        <span
+                            class="px-3 py-1 bg-slate-100 text-slate-600 text-xs font-semibold rounded-lg">Node.js</span>
+                        <span class="px-3 py-1 bg-slate-100 text-slate-600 text-xs font-semibold rounded-lg">C# &
+                            .NET</span>
+                    </div>
+                </div>
+
+                <div
+                    class="bg-white p-8 rounded-[2rem] shadow-sm border border-slate-100 transform hover:-translate-y-2 transition duration-300">
+                    <div
+                        class="w-14 h-14 bg-amber-50 rounded-2xl flex items-center justify-center text-2xl mb-6 shadow-sm border border-amber-100">
+                        🎓</div>
+                    <h3 class="font-heading font-extrabold text-2xl text-slate-800 mb-3">Tech Educator</h3>
+                    <p class="text-slate-500 mb-6 text-sm leading-relaxed">
+                        Currently an Informatics, Coding, and AI (KKA) teacher. I focus on designing digital-based
+                        curriculum and fostering innovation in the classroom.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span
+                            class="px-3 py-1 bg-slate-100 text-slate-600 text-xs font-semibold rounded-lg">EdTech</span>
+                        <span class="px-3 py-1 bg-slate-100 text-slate-600 text-xs font-semibold rounded-lg">Coding &
+                            AI</span>
+                        <span
+                            class="px-3 py-1 bg-slate-100 text-slate-600 text-xs font-semibold rounded-lg">Informatics</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+        <section id="projects" class="py-16">
+            <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 font-heading mb-10">Selected Projects.</h2>
+
+            <div class="grid md:grid-cols-2 gap-8">
+
+
+                <div
+                    class="group bg-white rounded-[2rem] border border-slate-100 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 transform hover:-translate-y-2 flex flex-col relative">
+
+                    <div
+                        class="h-56 relative overflow-hidden flex items-center justify-center bg-gradient-to-br from-slate-700 to-slate-900">
+
+                        <img src="/assets/projects/fieldiq/01.webp"
+                            class="w-full h-full object-cover opacity-95 transition-transform duration-700 group-hover:scale-110"
+                            alt="Field-iQ (CRM)">
+
+                    </div>
+
+                    <div class="p-8 flex-1 flex flex-col z-20 bg-white">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-heading font-extrabold text-xl text-slate-800">Field-iQ (CRM)</h3>
+                            <span
+                                class="inline-flex items-center gap-1.5 text-xs font-bold text-orange-700 bg-orange-100 px-2.5 py-1 rounded-md border border-orange-300">
+                                <span class="w-1.5 h-1.5 rounded-full bg-orange-500"></span>
+                                FrontEnd
+                            </span>
+                        </div>
+                        <p class="text-slate-500 text-sm mb-6 flex-1 leading-relaxed">Enterprise field-operations CRM
+                            built for PT. HM. Sampoerna (Philip Morris affiliate). Features client-side data processing
+                            and geospatial mapping to track and optimize high-volume customer field operations.</p>
+
+                        <div class="flex flex-wrap gap-3">
+                            <span
+                                class="text-[11px] font-bold text-slate-600 bg-slate-100 px-3 py-1.5 rounded-lg border border-slate-200">ASP.NET
+                                / C#</span>
+                            <span
+                                class="text-[11px] font-bold text-slate-600 bg-slate-100 px-3 py-1.5 rounded-lg border border-slate-200">MS
+                                SQL Server</span>
+                            <span
+                                class="text-[11px] font-bold text-slate-600 bg-slate-100 px-3 py-1.5 rounded-lg border border-slate-200">Enterprise
+                                GIS</span>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div
+                    class="group bg-white rounded-[2rem] border border-slate-100 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 transform hover:-translate-y-2 flex flex-col relative">
+
+                    <div
+                        class="h-56 relative overflow-hidden flex items-center justify-center bg-gradient-to-br from-sky-400 to-blue-500">
+
+                        <img src="/assets/projects/growlab/01.webp"
+                            class="w-full h-full object-cover opacity-95 transition-transform duration-700 group-hover:scale-110"
+                            alt="GrowLab Platform">
+
+                        <div
+                            class="absolute inset-0 bg-slate-900/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-3 z-10 backdrop-blur-[2px]">
+
+                            <a href="https://growlab.my.id/" target="_blank" rel="noopener noreferrer"
+                                class="bg-white text-slate-900 text-sm font-bold px-5 py-2.5 rounded-full transform translate-y-4 group-hover:translate-y-0 transition-all duration-300 shadow-lg hover:bg-slate-100 hover:scale-105">
+                                Visit Platform </a>
+
+                        </div>
+
+                    </div>
+
+                    <div class="p-8 flex-1 flex flex-col z-20 bg-white">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-heading font-extrabold text-xl text-slate-800">GrowLab Platform</h3>
+                            <span
+                                class="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-700 bg-indigo-100 px-2.5 py-1 rounded-md border border-indigo-300">
+                                <span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
+                                Full-Stack
+                            </span>
+                        </div>
+                        <p class="text-slate-500 text-sm mb-6 flex-1 leading-relaxed">An interactive eco-friendly
+                            EdTech platform integrating real-time gamification, student quest progression, and carbon-offset
+                            tracking to foster environmental stewardship.</p>
+
+                        <div class="flex flex-wrap gap-3">
+                            <span
+                                class="text-[11px] font-bold text-slate-600 bg-slate-100 px-3 py-1.5 rounded-lg border border-slate-200">PHP</span>
+                            <span
+                                class="text-[11px] font-bold text-slate-600 bg-slate-100 px-3 py-1.5 rounded-lg border border-slate-200">Tailwind
+                                CSS</span>
+                            <span
+                                class="text-[11px] font-bold text-slate-600 bg-slate-100 px-3 py-1.5 rounded-lg border border-slate-200">Gamification
+                                Engine</span>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div
+                    class="group bg-white rounded-[2rem] border border-slate-100 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 transform hover:-translate-y-2 flex flex-col relative">
+
+                    <div
+                        class="h-56 relative overflow-hidden flex items-center justify-center bg-gradient-to-br from-blue-600 via-indigo-600 to-blue-700">
+
+                        <img src="/assets/projects/zaphabit/01.webp"
+                            class="w-full h-full object-cover opacity-95 transition-transform duration-700 group-hover:scale-110"
+                            alt="ZapHabit">
+
+                        <div
+                            class="absolute inset-0 bg-slate-900/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-3 z-10 backdrop-blur-[2px]">
+
+                            <a href="https://zaphabit.com/" target="_blank" rel="noopener noreferrer"
+                                class="bg-white text-slate-900 text-sm font-bold px-5 py-2.5 rounded-full transform translate-y-4 group-hover:translate-y-0 transition-all duration-300 shadow-lg hover:bg-slate-100 hover:scale-105">
+                                Visit Website
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                    <div class="p-8 flex-1 flex flex-col z-20 bg-white">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-heading font-extrabold text-xl text-slate-800">ZapHabit</h3>
+                            <span
+                                class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-md border border-emerald-300">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                                Backend
+                            </span>
+                        </div>
+                        <p class="text-slate-500 text-sm mb-6 flex-1 leading-relaxed">A habit tracking and AI coaching
+                            mobile app for iOS & Android. Built backend REST APIs, streak calculation engine,
+                            multi-device cloud sync, and automated notification services.</p>
+
+                        <div class="flex flex-wrap gap-3">
+                            <span
+                                class="text-[11px] font-bold text-slate-600 bg-slate-100 px-3 py-1.5 rounded-lg border border-slate-200">RESTful
+                                APIs</span>
+                            <span
+                                class="text-[11px] font-bold text-slate-600 bg-slate-100 px-3 py-1.5 rounded-lg border border-slate-200">Cloud
+                                Sync</span>
+                            <span
+                                class="text-[11px] font-bold text-slate-600 bg-slate-100 px-3 py-1.5 rounded-lg border border-slate-200">Mobile
+                                Backend</span>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div
+                    class="group bg-white rounded-[2rem] border border-slate-100 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 transform hover:-translate-y-2 flex flex-col relative">
+
+                    <div
+                        class="h-56 relative overflow-hidden flex items-center justify-center bg-gradient-to-br from-blue-400 to-indigo-600">
+
+                        <img src="/assets/projects/optima/01.webp"
+                            class="w-full h-full object-cover opacity-95 transition-transform duration-700 group-hover:scale-110"
+                            alt="OptimaSignalBot">
+
+                        <div
+                            class="absolute inset-0 bg-slate-900/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-3 z-10 backdrop-blur-[2px]">
+
+                            <a href="https://t.me/OptimaSignalBot" target="_blank" rel="noopener noreferrer"
+                                class="bg-white text-slate-900 text-sm font-bold px-5 py-2.5 rounded-full transform translate-y-4 group-hover:translate-y-0 transition-all duration-300 shadow-lg hover:bg-slate-100 hover:scale-105">
+                                Launch Bot </a>
+
+                        </div>
+
+                    </div>
+
+                    <div class="p-8 flex-1 flex flex-col z-20 bg-white">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-heading font-extrabold text-xl text-slate-800">OptimaSignalBot</h3>
+                            <span
+                                class="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-700 bg-indigo-100 px-2.5 py-1 rounded-md border border-indigo-300">
+                                <span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
+                                Full-Stack
+                            </span>
+                        </div>
+                        <p class="text-slate-500 text-sm mb-6 flex-1 leading-relaxed">An automated Telegram assistant
+                            for traders, providing real-time Forex/Crypto signal delivery, multi-indicator technical screeners,
+                            and economic calendar event alerts.</p>
+
+                        <div class="flex flex-wrap gap-3">
+                            <span
+                                class="text-[11px] font-bold text-slate-600 bg-slate-100 px-3 py-1.5 rounded-lg border border-slate-200">Telegram
+                                Bot</span>
+                            <span
+                                class="text-[11px] font-bold text-slate-600 bg-slate-100 px-3 py-1.5 rounded-lg border border-slate-200">Async
+                                Systems</span>
+                            <span
+                                class="text-[11px] font-bold text-slate-600 bg-slate-100 px-3 py-1.5 rounded-lg border border-slate-200">Market
+                                Data APIs</span>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div
+                    class="group bg-white rounded-[2rem] border border-slate-100 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 transform hover:-translate-y-2 flex flex-col relative">
+
+                    <div
+                        class="h-56 relative overflow-hidden flex items-center justify-center bg-gradient-to-br from-emerald-600 via-teal-700 to-slate-900">
+
+                        <img src="/assets/projects/getbizalert/01.webp"
+                            class="w-full h-full object-cover opacity-95 transition-transform duration-700 group-hover:scale-110"
+                            alt="GetBizAlert">
+
+                        <div
+                            class="absolute inset-0 bg-slate-900/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-3 z-10 backdrop-blur-[2px]">
+
+                            <a href="https://getbizalert.com/" target="_blank" rel="noopener noreferrer"
+                                class="bg-white text-slate-900 text-sm font-bold px-5 py-2.5 rounded-full transform translate-y-4 group-hover:translate-y-0 transition-all duration-300 shadow-lg hover:bg-slate-100 hover:scale-105">
+                                Visit Platform </a>
+
+                        </div>
+
+                    </div>
+
+                    <div class="p-8 flex-1 flex flex-col z-20 bg-white">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-heading font-extrabold text-xl text-slate-800">GetBizAlert</h3>
+                            <span
+                                class="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-700 bg-indigo-100 px-2.5 py-1 rounded-md border border-indigo-300">
+                                <span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
+                                Full-Stack
+                            </span>
+                        </div>
+                        <p class="text-slate-500 text-sm mb-6 flex-1 leading-relaxed">A B2B procurement intelligence
+                            SaaS tracking Singapore government tenders (GeBIZ). Monitors 700+ active opportunities across 95 RSS
+                            streams and SGD 125B+ in historical awards with Gemini AI capability matching and instant alerts.</p>
+
+                        <div class="flex flex-wrap gap-3">
+                            <span
+                                class="text-[11px] font-bold text-slate-600 bg-slate-100 px-3 py-1.5 rounded-lg border border-slate-200">B2B
+                                SaaS</span>
+                            <span
+                                class="text-[11px] font-bold text-slate-600 bg-slate-100 px-3 py-1.5 rounded-lg border border-slate-200">Gemini
+                                AI Matcher</span>
+                            <span
+                                class="text-[11px] font-bold text-slate-600 bg-slate-100 px-3 py-1.5 rounded-lg border border-slate-200">Alert
+                                Automation</span>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div
+                    class="group bg-white rounded-[2rem] border border-slate-100 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 transform hover:-translate-y-2 flex flex-col relative">
+
+                    <div
+                        class="h-56 relative overflow-hidden flex items-center justify-center bg-gradient-to-br from-purple-400 to-fuchsia-600">
+
+                        <img src="/assets/projects/computervision/01.webp"
+                            class="w-full h-full object-cover opacity-95 transition-transform duration-700 group-hover:scale-110"
+                            alt="Computer Vision Showcase">
+
+                        <div
+                            class="absolute inset-0 bg-slate-900/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-3 z-10 backdrop-blur-[2px]">
+
+                            <a href="https://smpn2lmg.sch.id/ai/" target="_blank" rel="noopener noreferrer"
+                                class="bg-white text-slate-900 text-sm font-bold px-5 py-2.5 rounded-full transform translate-y-4 group-hover:translate-y-0 transition-all duration-300 shadow-lg hover:bg-slate-100 hover:scale-105">
+                                View Showcase </a>
+
+                        </div>
+
+                    </div>
+
+                    <div class="p-8 flex-1 flex flex-col z-20 bg-white">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-heading font-extrabold text-xl text-slate-800">Computer Vision Showcase</h3>
+                            <span
+                                class="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-700 bg-indigo-100 px-2.5 py-1 rounded-md border border-indigo-300">
+                                <span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
+                                Full-Stack
+                            </span>
+                        </div>
+                        <p class="text-slate-500 text-sm mb-6 flex-1 leading-relaxed">A collection of interactive
+                            browser-based AI experiments built for public tech exhibitions, featuring real-time webcam hand-tracking
+                            and facial landmark detection running client-side.</p>
+
+                        <div class="flex flex-wrap gap-3">
+                            <span
+                                class="text-[11px] font-bold text-slate-600 bg-slate-100 px-3 py-1.5 rounded-lg border border-slate-200">MediaPipe
+                                / TF.js</span>
+                            <span
+                                class="text-[11px] font-bold text-slate-600 bg-slate-100 px-3 py-1.5 rounded-lg border border-slate-200">Computer
+                                Vision</span>
+                            <span
+                                class="text-[11px] font-bold text-slate-600 bg-slate-100 px-3 py-1.5 rounded-lg border border-slate-200">Client-Side
+                                AI</span>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+        </section>
+
+        <!-- Other Experiences -->
+        <section class="py-16 border-t border-slate-200">
+            <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 font-heading mb-10">Other Experiences.</h2>
+
+            <div class="space-y-8">
+                <!-- SmartCopyTrade Platform -->
+                <div class="border-b border-slate-100 pb-8 last:border-0 last:pb-0 flex flex-col group">
+                    <div class="flex flex-col md:flex-row md:items-baseline gap-1 md:gap-3 mb-3">
+                        <h3
+                            class="font-heading font-bold text-xl text-slate-800 group-hover:text-indigo-600 transition-colors">
+                            SmartCopyTrade Platform</h3>
+                        <span class="hidden md:inline text-slate-300">•</span>
+                        <span class="text-sm font-bold text-indigo-500 uppercase tracking-wide">Full-Stack
+                            Developer</span>
+                        <span class="hidden md:inline text-slate-300">•</span>
+                        <span class="text-xs text-slate-400 font-medium">2024 – 2025</span>
+                    </div>
+                    <p class="text-slate-500 text-sm mb-4 leading-relaxed">
+                        A comprehensive copy trading system designed to automate and seamlessly mirror expert trading
+                        strategies across financial markets with low-latency execution and multi-broker synchronization.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span
+                            class="text-xs font-semibold text-slate-600 bg-slate-100 px-3 py-1 rounded-lg border border-slate-200">#Trading
+                            APIs</span>
+                        <span
+                            class="text-xs font-semibold text-slate-600 bg-slate-100 px-3 py-1 rounded-lg border border-slate-200">#Automation</span>
+                        <span
+                            class="text-xs font-semibold text-slate-600 bg-slate-100 px-3 py-1 rounded-lg border border-slate-200">#FinTech</span>
+                    </div>
+                </div>
+
+                <!-- LapakTour Ecosystem -->
+                <div class="border-b border-slate-100 pb-8 last:border-0 last:pb-0 flex flex-col group">
+                    <div class="flex flex-col md:flex-row md:items-baseline gap-1 md:gap-3 mb-3">
+                        <h3
+                            class="font-heading font-bold text-xl text-slate-800 group-hover:text-indigo-600 transition-colors">
+                            LapakTour Ecosystem (by FeliaTour)</h3>
+                        <span class="hidden md:inline text-slate-300">•</span>
+                        <span class="text-sm font-bold text-indigo-500 uppercase tracking-wide">Full-stack
+                            Developer</span>
+                        <span class="hidden md:inline text-slate-300">•</span>
+                        <span class="text-xs text-slate-400 font-medium">2017 – 2020</span>
+                    </div>
+                    <p class="text-slate-500 text-sm mb-4 leading-relaxed">
+                        An organically evolved digital ecosystem comprising a CMS for feliatour.com, an Event Manager
+                        (solidmice.com) with queue-based cashback systems, and LapakTour—a comprehensive B2B marketplace
+                        platform facilitating collaboration between travel agents. </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span
+                            class="text-xs font-semibold text-slate-600 bg-slate-100 px-3 py-1 rounded-lg border border-slate-200">#PHP</span>
+                        <span
+                            class="text-xs font-semibold text-slate-600 bg-slate-100 px-3 py-1 rounded-lg border border-slate-200">#Web
+                            Ecosystem</span>
+                        <span
+                            class="text-xs font-semibold text-slate-600 bg-slate-100 px-3 py-1 rounded-lg border border-slate-200">#Marketplace</span>
+                    </div>
+                </div>
+
+                <!-- SMART7 Gamification Platform -->
+                <div class="border-b border-slate-100 pb-8 last:border-0 last:pb-0 flex flex-col group">
+                    <div class="flex flex-col md:flex-row md:items-baseline gap-1 md:gap-3 mb-3">
+                        <h3
+                            class="font-heading font-bold text-xl text-slate-800 group-hover:text-indigo-600 transition-colors">
+                            SMART7 Gamification Platform</h3>
+                        <span class="hidden md:inline text-slate-300">•</span>
+                        <span class="text-sm font-bold text-indigo-500 uppercase tracking-wide">Creator /
+                            Developer</span>
+                        <span class="hidden md:inline text-slate-300">•</span>
+                        <span class="text-xs text-slate-400 font-medium">2023 – 2024</span>
+                    </div>
+                    <p class="text-slate-500 text-sm mb-4 leading-relaxed">
+                        A gamified character education monitoring system (Sistem Monitoring Aktif Gerakan Terpadu 7
+                        Kebiasaan Anak Indonesia Hebat). Built to replace conventional logbooks with real-time parent
+                        validation, multi-user dashboards, and point-based reward systems. </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span
+                            class="text-xs font-semibold text-slate-600 bg-slate-100 px-3 py-1 rounded-lg border border-slate-200">#PHP</span>
+                        <span
+                            class="text-xs font-semibold text-slate-600 bg-slate-100 px-3 py-1 rounded-lg border border-slate-200">#Tailwind
+                            CSS</span>
+                        <span
+                            class="text-xs font-semibold text-slate-600 bg-slate-100 px-3 py-1 rounded-lg border border-slate-200">#Gamification</span>
+                    </div>
+                </div>
+
+                <!-- E-Raport Ekstrakurikuler -->
+                <div class="border-b border-slate-100 pb-8 last:border-0 last:pb-0 flex flex-col group">
+                    <div class="flex flex-col md:flex-row md:items-baseline gap-1 md:gap-3 mb-3">
+                        <h3
+                            class="font-heading font-bold text-xl text-slate-800 group-hover:text-indigo-600 transition-colors">
+                            E-Raport Ekstrakurikuler</h3>
+                        <span class="hidden md:inline text-slate-300">•</span>
+                        <span class="text-sm font-bold text-indigo-500 uppercase tracking-wide">Developer</span>
+                        <span class="hidden md:inline text-slate-300">•</span>
+                        <span class="text-xs text-slate-400 font-medium">2022 – 2023</span>
+                    </div>
+                    <p class="text-slate-500 text-sm mb-4 leading-relaxed">
+                        An administrative application designed for tracking extracurricular attendance, aggregating
+                        student grades, and automatically generating supplementary report cards (rapor sisipan). </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span
+                            class="text-xs font-semibold text-slate-600 bg-slate-100 px-3 py-1 rounded-lg border border-slate-200">#EdTech</span>
+                        <span
+                            class="text-xs font-semibold text-slate-600 bg-slate-100 px-3 py-1 rounded-lg border border-slate-200">#Automation</span>
+                        <span
+                            class="text-xs font-semibold text-slate-600 bg-slate-100 px-3 py-1 rounded-lg border border-slate-200">#Data
+                            Management</span>
+                    </div>
+                </div>
+
+                <!-- Klinik YBBA EMR Portal -->
+                <div class="border-b border-slate-100 pb-8 last:border-0 last:pb-0 flex flex-col group">
+                    <div class="flex flex-col md:flex-row md:items-baseline gap-1 md:gap-3 mb-3">
+                        <h3
+                            class="font-heading font-bold text-xl text-slate-800 group-hover:text-indigo-600 transition-colors">
+                            Klinik YBBA EMR Portal</h3>
+                        <span class="hidden md:inline text-slate-300">•</span>
+                        <span class="text-sm font-bold text-indigo-500 uppercase tracking-wide">Developer</span>
+                        <span class="hidden md:inline text-slate-300">•</span>
+                        <span class="text-xs text-slate-400 font-medium">2021 – 2022</span>
+                    </div>
+                    <p class="text-slate-500 text-sm mb-4 leading-relaxed">
+                        A secure administration and Electronic Medical Record (EMR) portal developed specifically for a
+                        mental health clinic, streamlining patient data, privacy compliance, and clinical workflows.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span
+                            class="text-xs font-semibold text-slate-600 bg-slate-100 px-3 py-1 rounded-lg border border-slate-200">#Healthcare
+                            IT</span>
+                        <span
+                            class="text-xs font-semibold text-slate-600 bg-slate-100 px-3 py-1 rounded-lg border border-slate-200">#Database
+                            Design</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Contact Section -->
+        <section id="contact" class="py-16 border-t border-slate-200">
+            <div class="bg-gradient-to-br from-indigo-600 via-indigo-700 to-slate-900 rounded-[2rem] p-8 md:p-12 text-center relative overflow-hidden">
+                <!-- Decorative circles -->
+                <div class="absolute top-[-30%] right-[-10%] w-64 h-64 bg-white/5 rounded-full pointer-events-none"></div>
+                <div class="absolute bottom-[-20%] left-[-5%] w-48 h-48 bg-white/5 rounded-full pointer-events-none"></div>
+
+                <h2 class="text-3xl md:text-4xl font-extrabold text-white font-heading mb-4 relative z-10">Get in Touch.</h2>
+                <p class="text-indigo-200 text-sm md:text-base mb-8 max-w-xl mx-auto relative z-10">Have an interesting project, collaboration, or EdTech initiative in mind? Feel free to reach out via email or WhatsApp.</p>
+
+                <div class="flex flex-wrap gap-4 justify-center relative z-10">
+                    <a href="mailto:chanifuddin@gmail.com"
+                        class="bg-white text-indigo-700 px-8 py-3.5 rounded-2xl font-bold transition transform hover:-translate-y-1 shadow-lg hover:shadow-xl flex items-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                        </svg>
+                        chanifuddin@gmail.com
+                    </a>
+                    <a href="https://wa.me/628158885508" target="_blank" rel="noopener noreferrer"
+                        class="bg-emerald-500 text-white px-8 py-3.5 rounded-2xl font-bold transition transform hover:-translate-y-1 shadow-lg hover:shadow-xl hover:bg-emerald-400 flex items-center gap-2">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.472-.149-.671.15-.198.297-.767.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.52-.074-.148-.671-1.612-.92-2.211-.242-.579-.487-.5-.671-.51l-.572-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.875 1.213 3.074c.148.198 2.095 3.2 5.076 4.487 2.982 1.289 2.982.86 3.517.807.534-.051 1.758-.718 2.006-1.411.248-.693.248-1.287.173-1.411-.074-.124-.272-.198-.57-.347z" />
+                        </svg>
+                        WhatsApp
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="border-t border-slate-200 bg-white mt-12">
+        <div
+            class="max-w-5xl mx-auto px-6 py-10 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-slate-500">
+            <div>
+                &copy; 2026 Ach. Chanifuddin Fanani.
+            </div>
+            <div class="flex items-center gap-3">
+                <a href="https://www.linkedin.com/in/chanifuddin" target="_blank" rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-50 text-slate-700 hover:text-indigo-600 hover:bg-indigo-50 transition font-medium border border-slate-100">
+                    <svg class="w-5 h-5 text-[#0A66C2]" fill="currentColor" viewBox="0 0 24 24">
+                        <path
+                            d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                    </svg>
+                    LinkedIn
+                </a>
+                <a href="https://github.com/chanif" target="_blank" rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-50 text-slate-700 hover:text-indigo-600 hover:bg-indigo-50 transition font-medium border border-slate-100">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                        <path
+                            d="M12 .5C5.73.5.99 5.24.99 11.5c0 4.62 3 8.55 7.17 9.94.52.1.71-.23.71-.51 0-.25-.01-.92-.01-1.8-2.92.64-3.54-1.4-3.54-1.4-.48-1.22-1.17-1.55-1.17-1.55-.96-.66.07-.65.07-.65 1.06.07 1.62 1.09 1.62 1.09.94 1.62 2.47 1.15 3.07.88.09-.69.37-1.15.67-1.41-2.33-.26-4.78-1.17-4.78-5.2 0-1.15.41-2.08 1.08-2.81-.11-.27-.47-1.36.1-2.83 0 0 .88-.28 2.88 1.07A9.85 9.85 0 0 1 12 6.8c.89.004 1.79.12 2.63.35 2-.36 2.88-1.07 2.88-1.07.57 1.47.21 2.56.1 2.83.67.73 1.08 1.66 1.08 2.81 0 4.04-2.46 4.93-4.8 5.19.38.33.72.98.72 1.98 0 1.43-.01 2.58-.01 2.93 0 .28.19.61.72.51C20.01 20.05 23 16.12 23 11.5 23 5.24 18.27.5 12 .5z" />
+                    </svg>
+                    GitHub
+                </a>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
